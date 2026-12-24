@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kristian Paul Villagonzalo — Creative Portfolio</title>
+<link rel="icon" type="image/png" href="assets/images/logo 1.png">
+<meta name="description" content="Portfolio of Kristian Paul Villagonzalo, a Multimedia Arts student working across design, 3D, motion, photography and film.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kristian Paul Villagonzalo — Creative Portfolio">
+<meta property="og:description" content="Interactive showreel of design, 3D, motion, film and image work.">
+<!-- <meta property="og:image" content="https://your-domain.com/assets/images/share-card.jpg"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+
+<!-- Applies a saved theme before first paint (no flash) -->
+<script>
+document.documentElement.classList.add("js");
+try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header>
+ <div class="wrap bar">
+  <a class="logo" id="logo" href="#top" aria-label="Home">KristianFolio</a>
+  <nav id="nav" aria-label="Main"><ul>
+   <li><a href="#work">Work</a></li><li><a href="#about">Profile</a></li><li><a href="#tools">Software</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <div class="tools">
+   <button class="btn" id="themeBtn" type="button" aria-label="Invert colors">Invert ◐</button>
+   <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="mono" id="eyebrow"></p>
+   <h1 id="heroTitle"><span><i>CREATIVE WEBSITE</i></span><span><i>PORTFOLIO</i></span></h1>
+   <p id="intro"></p>
+   <div class="cta">
+    <a class="btn on" href="#work">Enter the work ↓</a><a class="btn" href="#contact">Hire me</a>
+   </div>
+   <div class="reel" role="region" aria-label="Showreel ticker">
+    <span class="mono" id="reelN">01/12</span><b id="reelT" aria-live="off">Graphic Design</b>
+    <button class="btn" id="reelBtn" type="button" aria-pressed="false" aria-label="Pause showreel ticker">Pause</button>
+    <div class="prog"><i id="reelP"></i></div>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="rig" id="rig"><div class="cube" id="cube"></div></div></div>
+ </div>
+ <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <p class="mono">01 — Selected Projects</p>
+  <h2>Works</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects by discipline"></div>
+  <div class="builder" role="group" aria-label="Grid builder">
+   <span class="mono"><b>Grid</b></span>
+   <fieldset><legend class="mono">Columns</legend><button class="btn" type="button" data-cols="2">2</button><button class="btn on" type="button" data-cols="3">3</button><button class="btn" type="button" data-cols="4">4</button></fieldset>
+   <fieldset><legend class="mono">Layout</legend><button class="btn on" type="button" data-layout="editorial">Editorial</button><button class="btn" type="button" data-layout="uniform">Uniform</button></fieldset>
+   <fieldset class="hide-sm"><legend class="mono">Gap</legend><button class="btn" type="button" data-gap="0">0</button><button class="btn on" type="button" data-gap="16">16</button><button class="btn" type="button" data-gap="40">40</button></fieldset>
+   <button class="btn" type="button" id="shuffle">Shuffle ⤮</button>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap about">
+  <div class="rv">
+   <p class="mono">02 — Profile</p>
+   <h2 id="aboutTitle">Hello.<br>I make things.</h2>
+  </div>
+  <div class="rv">
+   <div id="aboutBody"></div>
+   <div class="stats" id="stats"></div>
+  </div>
+ </div>
+</section>
+
+<section id="tools">
+ <div class="wrap">
+  <p class="mono">03 — Software Proficiency</p>
+  <h2>Toolkit</h2>
+  <div class="sw" id="sw"></div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap rv">
+  <p class="mono">04 — Contact</p>
+  <h2>Let's work.</h2>
+  <a class="big" id="email" href="mailto:"></a>
+  <div class="soc" id="soc" role="list" aria-label="Social media"></div>
+ </div>
+</section>
+</main>
+
+<div class="wrap"><footer class="mono"><span id="footL">© 2026</span><a href="#top">Back to top ↑</a></footer></div>
+
+<dialog id="dlg" aria-labelledby="dT">
+ <button class="btn-close" type="button" id="close" aria-label="Close">✕</button>
+ <div class="dg">
+  <div class="thumb" id="dArt">
+   <button class="gal-arrow prev" type="button" id="galPrev" aria-label="Previous image" hidden>‹</button>
+   <div class="dmedia" id="dMedia"></div>
+   <button class="gal-arrow next" type="button" id="galNext" aria-label="Next image" hidden>›</button>
+   <div class="gal" id="dGal" hidden></div>
+  </div>
+  <div class="info">
+   <span class="mono" id="dC"></span>
+   <h3 id="dT"></h3>
+   <p id="dD"></p>
+   <div class="collabs" id="dCollabs" hidden></div>
+   <div class="chips mono" id="dTools"></div>
+   <div class="dnav">
+    <button class="btn" type="button" id="prev">← Prev</button>
+    <button class="btn" type="button" id="next">Next →</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+
+<noscript><p class="noscript">This portfolio needs JavaScript to display the work. Please enable it, or email me directly.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
